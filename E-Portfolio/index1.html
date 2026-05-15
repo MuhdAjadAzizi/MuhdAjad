@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Ajad | Professional Portfolio</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+        :root {
+            --bg-base: #0F172A;       /* Deep Slate */
+            --bg-surface: #1E293B;    /* Lighter Slate for cards */
+            --bg-surface-hover: #334155;
+            --text-primary: #F8FAFC;  /* Bright White */
+            --text-secondary: #94A3B8;/* Muted Slate */
+            --accent: #38BDF8;        /* Professional Sky Blue */
+            --border: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-secondary);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Minimalist Centered Top Navigation */
+        nav {
+            background-color: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Main Layout */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 24px;
+        }
+
+        .header-section {
+            margin-bottom: 60px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: var(--bg-surface);
+            border: 2px solid var(--accent);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            color: var(--accent);
+            overflow: hidden;
+        }
+
+        .profile-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        h1 {
+            color: var(--text-primary);
+            font-size: 2.5rem;
+            font-weight: 600;
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: var(--accent);
+            font-weight: 400;
+            margin-bottom: 24px;
+        }
+
+        .bio {
+            max-width: 750px;
+            font-size: 1.05rem;
+        }
+
+        .section {
+            margin-bottom: 60px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            margin-bottom: 24px;
+        }
+
+        .section-number {
+            color: var(--accent);
+            font-family: monospace;
+            font-size: 1.1rem;
+            margin-right: 12px;
+        }
+
+        h2 {
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            font-weight: 500;
+        }
+
+        .card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 32px;
+            margin-bottom: 24px;
+            transition: border-color 0.2s ease;
+        }
+
+        .card:hover {
+            border-color: var(--bg-surface-hover);
+        }
+
+        h3 {
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+
+        h4 {
+            color: var(--text-primary);
+            font-size: 1rem;
+            margin: 20px 0 8px 0;
+            font-weight: 500;
+        }
+
+        p, li {
+            margin-bottom: 12px;
+        }
+
+        ul {
+            padding-left: 20px;
+            margin-bottom: 16px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 16px 0;
+        }
+
+        .tag {
+            background-color: rgba(56, 189, 248, 0.1);
+            color: var(--accent);
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .evidence-box {
+            background-color: var(--bg-base);
+            border: 1px solid var(--border);
+            padding: 16px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 768px) {
+            .grid { grid-template-columns: 1fr; }
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 32px 24px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-content">
+            <div class="nav-links">
+                <a href="#exploration">Exploration</a>
+                <a href="#skills">Skills</a>
+                <a href="#plan">Development Plan</a>
+                <a href="#evidence">Evidence</a>
+                <a href="#reflection">Reflection</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <div class="header-section">
+            <div class="profile-pic">
+                <img src="gbrAjad.jpg" alt="Muhammad Ajad">
+            </div>
+
+            <h1>Muhammad Ajad Bin Azizi</h1>
+            <div class="subtitle">Software Developer (Security-Focused)</div>
+            <p class="bio">Final-year Computer Science (Internet Computing) honours student at UniSZA and PETRONAS Education Scholarship recipient (CGPA: 3.69). I am passionate about building full-stack applications and eager to transition into a security-focused development role.</p>
+        </div>
+
+        <div class="section" id="exploration">
+            <div class="section-header">
+                <span class="section-number">01.</span>
+                <h2>Career Exploration</h2>
+            </div>
+            <div class="card">
+                <h3>Target Role: Security-Focused Software Developer</h3>
+                <p>This role focuses on writing safe code from day one. It is about catching vulnerabilities before they make it to production.</p>
+                <h4>Core Responsibilities:</h4>
+                <ul>
+                    <li>Writing and reviewing code with security in mind.</li>
+                    <li>Testing applications for vulnerabilities and patching flaws.</li>
+                    <li>Responding to security incidents and fixing the root causes.</li>
+                    <li>Working with development teams to promote safe coding habits.</li>
+                </ul>
+                <h4>Why It Matters:</h4>
+                <p>As more businesses move to the cloud, protecting the application itself is the first line of defense. Relying only on a separate security team at the very end of a project slows everything down and leaves systems vulnerable.</p>
+            </div>
+        </div>
+
+        <div class="section" id="skills">
+            <div class="section-header">
+                <span class="section-number">02.</span>
+                <h2>Personal Skills Assessment</h2>
+            </div>
+            
+            <div class="card">
+                <h3>Skills</h3>
+                <div class="tags">
+                    <span class="tag">Laravel & PHP</span>
+                    <span class="tag">Dart / Flutter</span>
+                    <span class="tag">ESP32 Architecture</span>
+                    <span class="tag">MySQL & Firebase</span>
+                    <span class="tag">TeamWork & Communication</span>
+                    <span class="tag">Time Management & Negotiation Skills</span>
+                </div>
+                <ul>
+                    <li>Using PHP & Codeigniter Framework to build full-stack badminton court booking system called "Sidek Court"</li>
+                    <li>Built a Smart Trolley(Final Year Project) using ESP32 and connected it to web Laravel to display real-time data.</li>
+                    <li>Co-developed the DiabetesCare++ mobile health application using Flutter & Firebase.</li>
+                    <li>Exploring network security fundamentals and getting hands-on practice with Kali Linux.</li>
+                    <li>Balancing my degree with part-time work as a Grab driver and as a Student has built my time management, adaptability, and communication skills.</li>
+                </ul>
+
+                <h3 style="margin-top: 32px;">My Learning Gap</h3>
+                <p>My next crucial step is mastering formal vulnerability testing and learning how to embed secure coding practices directly into the architecture from the very beginning.</p>
+            </div>
+        </div>
+
+       <div class="section" id="plan">
+            <div class="section-header">
+                <span class="section-number">03.</span>
+                <h2>Career Development Plan</h2>
+            </div>
+            
+            <div class="card">
+                <h3>Certifications & Tools</h3>
+                <div style="margin-bottom: 32px;">
+                    
+                    <div style="margin-bottom: 32px;">
+                        <h4 style="margin-top: 0; margin-bottom: 20px;">Completed Certifications</h4>
+                        
+                        <div style="margin-bottom: 24px;">
+                            <div class="tag" style="font-size: 0.95rem; margin-bottom: 10px;">CyberSAFE Untuk Rakyat</div>
+                            <br>
+                            <a href="cybersafe.png" target="_blank" style="display: inline-block; padding: 6px 16px; border-radius: 4px; background-color: var(--accent); color: var(--bg-base); font-size: 0.85rem; font-weight: 600; text-decoration: none;">Click Here</a>
+                        </div>
+
+                        <div style="margin-bottom: 24px;">
+                            <div class="tag" style="font-size: 0.95rem; margin-bottom: 10px;">Cloud Untuk Rakyat</div>
+                            <br>
+                            <a href="cloud.png" target="_blank" style="display: inline-block; padding: 6px 16px; border-radius: 4px; background-color: var(--accent); color: var(--bg-base); font-size: 0.85rem; font-weight: 600; text-decoration: none;">Click Here</a>
+                        </div>
+
+                        <div style="margin-bottom: 24px;">
+                            <div class="tag" style="font-size: 0.95rem; margin-bottom: 10px;">Introduction to Generative AI</div>
+                            <br>
+                            <a href="introAi.png" target="_blank" style="display: inline-block; padding: 6px 16px; border-radius: 4px; background-color: var(--accent); color: var(--bg-base); font-size: 0.85rem; font-weight: 600; text-decoration: none;">Click Here</a>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 style="margin-top: 0; margin-bottom: 16px;">Tools Used & Learned</h4>
+                        <ul>
+                            <li><strong>Security & Network:</strong> Kali Linux, Wireshark, fundamental network packet analysis.</li>
+                            <li><strong>Software Development:</strong> PHP, Laravel framework, Dart, Flutter framework.</li>
+                            <li><strong>Infrastructure & Hardware:</strong> Cloud computing basics, ESP32 microcontrollers, MySQL, Firebase.</li>
+                        </ul>
+                    </div>
+                    
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid var(--border); margin-bottom: 24px;">
+
+                <h3>Strategic Timeline</h3>
+                <div class="grid">
+                    <div>
+                        <h4 style="margin-top: 0;">Short-Term Goals (1-2 Years)</h4>
+                        <ul>
+                            <li>Graduate with Honours while maintaining my 3.69 CGPA.</li>
+                            <li>Complete a 6-month industrial internship (Sept 2026 - March 2027) applying my cloud and security fundamentals to real-world digital solutions.</li>
+                            <li>Build upon my current CyberSAFE certificate by preparing for and earning industry-recognized certifications like <strong>CompTIA Security+</strong>.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="margin-top: 0;">Long-Term Goals (3-5 Years)</h4>
+                        <ul>
+                            <li>Transition from a general software developer into a dedicated <strong>Application Security Engineer</strong> role.</li>
+                            <li>Lead secure coding practices and DevSecOps initiatives within a major IT department such as Intel.</li>
+                            <li>Architect enterprise-level systems that proactively protect user data and core business operations from the ground up.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+       <div class="section" id="evidence">
+            <div class="section-header">
+                <span class="section-number">04.</span>
+                <h2>Evidence of Learning</h2>
+            </div>
+            
+            <div class="card">
+                <h3 style="margin-bottom: 24px;">Projects Completed</h3>
+
+                <div style="display: flex; flex-direction: column; gap: 32px;">
+                    
+                    <div style="border: 1px solid var(--border); padding: 24px; border-radius: 8px; background-color: var(--bg-base);">
+                        <h4 style="margin-top: 0; color: var(--accent); font-size: 1.1rem;">1. Sidek Court Booking System</h4>
+                        <p>Developed a centralized full-stack web reservation platform using PHP and MySQL to digitize and streamline the manual booking process for sports facilities.</p>
+                        
+                        <div style="margin-top: 16px;">
+                            <span style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 8px;">Project Screenshot:</span>
+                            <img src="SideqCourt.png" alt="Sidek Court Interface" style="max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border);">
+                        </div>
+                    </div>
+
+                    <div style="border: 1px solid var(--border); padding: 24px; border-radius: 8px; background-color: var(--bg-base);">
+                        <h4 style="margin-top: 0; color: var(--accent); font-size: 1.1rem;">2. Carty - Smart Trolley with Web Integration</h4>
+                        <p>Engineered an automated retail prototype utilizing ESP32 microcontrollers, purely distance-based ultrasonic sensors, and a live Laravel REST API dashboard to minimize queue times.</p>
+                        
+                        <div style="margin-top: 16px;">
+                            <span style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 8px;">Project Screenshot:</span>
+                            <img src="SmartTrolley1.png" alt="Carty Smart Trolley System" style="max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border);">
+                        </div>
+                    </div>
+
+                    <div style="border: 1px solid var(--border); padding: 24px; border-radius: 8px; background-color: var(--bg-base);">
+                        <h4 style="margin-top: 0; color: var(--accent); font-size: 1.1rem;">3. DiabetesCare++ Mobile Application</h4>
+                        <p>Co-developed a comprehensive mobile health solution using the Flutter framework to assist patients with self-care management and automated tracking.</p>
+                        
+                        <div style="margin-top: 16px;">
+                            <span style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 8px;">Project Screenshot:</span>
+                            <img src="DiabtesCare1.png" alt="DiabetesCare++ App" style="max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border);">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="reflection">
+            <div class="section-header">
+                <span class="section-number">05.</span>
+                <h2>Personal Reflection: PETRONAS</h2>
+            </div>
+            <div class="card">
+                <h3>Why PETRONAS?</h3>
+                <p>As a proud PETRONAS Education Scholarship recipient, my dream is to start my career with the company that believed in me and funded my education. I want to give back by contributing to the digital systems that power a global energy leader.</p>
+                
+                <h3>What I Bring to the Table</h3>
+                <p>I am a hard worker. Maintaining a 3.69 CGPA and four Dean's List awards while driving for Grab and waiting tables shows I can manage my time and handle pressure. I already know how to build web, mobile, and IoT applications from the ground up. While I am still growing my advanced security skills, my technical foundation is solid, I learn quickly, and I am ready to put in the work.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Muhammad Ajad Bin Azizi. CSA30203 Special Topics in Computer Network Security.</p>
+    </footer>
+
+</body>
+</html>
